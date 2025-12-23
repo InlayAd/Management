@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Trash2, ArrowUpRight, ArrowDownLeft, Plus } from 'lucide-react';
+import { API_BASE_URL } from '../utils/config';
 
 const Expenses = ({ refreshTrigger }) => {
     const [transactions, setTransactions] = useState([]);
@@ -7,7 +8,7 @@ const Expenses = ({ refreshTrigger }) => {
 
     const fetchTransactions = async () => {
         try {
-            const res = await fetch('http://localhost:5001/api/expenses');
+            const res = await fetch(`${API_BASE_URL}/expenses`);
             const data = await res.json();
             setTransactions(data);
 
@@ -29,7 +30,7 @@ const Expenses = ({ refreshTrigger }) => {
     }, [refreshTrigger]);
 
     const deleteTransaction = async (id) => {
-        await fetch(`http://localhost:5001/api/expenses/${id}`, { method: 'DELETE' });
+        await fetch(`${API_BASE_URL}/expenses/${id}`, { method: 'DELETE' });
         fetchTransactions();
     };
 
@@ -39,7 +40,7 @@ const Expenses = ({ refreshTrigger }) => {
         e.preventDefault();
         if (!newTxn.amount || !newTxn.description) return;
 
-        await fetch('http://localhost:5001/api/expenses', {
+        await fetch(`${API_BASE_URL}/expenses`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(newTxn)
