@@ -89,21 +89,10 @@ router.post('/prompt', async (req, res) => {
         // Clean up markdown if present
         const jsonStr = responseText.replace(/```json/g, '').replace(/```/g, '').trim();
 
-        // DEBUG: Write to file
-        const fs = require('fs');
-        const path = require('path');
+        // Production Logging
         let parsedResult = JSON.parse(jsonStr);
-
-        const debugLog = `
---- TIMESTAMP: ${new Date().toISOString()} ---
-RAW AI RESPONSE:
-${jsonStr}
-
-PARSED RESULT:
-${JSON.stringify(parsedResult, null, 2)}
-----------------------------------------------
-`;
-        fs.appendFileSync('/Users/devansh/Inlay/debug_log.txt', debugLog);
+        console.log(`[AI DEBUG] RAW RESPONSE: ${jsonStr}`);
+        console.log(`[AI DEBUG] PARSED RESULT:`, JSON.stringify(parsedResult, null, 2));
 
         // HYBRID LOGIC: Check JSON for nulls and ask for clarification
 
